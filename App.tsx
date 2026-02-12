@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   PlusCircle, 
   ArrowLeftRight, 
@@ -10,49 +10,71 @@ import {
   Globe,
   MessageSquare,
   ChevronRight,
-  ShieldCheck
+  ShieldCheck,
+  LayoutList
 } from 'lucide-react';
 import TokenCreator from './components/TokenCreator';
 import SwapInterface from './components/SwapInterface';
 import AIDevAssistant from './components/AIDevAssistant';
 import AndroidRoadmap from './components/AndroidRoadmap';
+import TokenList from './components/TokenList';
+import { Token } from './types';
 
 const App: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'creator' | 'swap' | 'ai' | 'roadmap'>('creator');
+  const [activeTab, setActiveTab] = useState<'creator' | 'swap' | 'ai' | 'roadmap' | 'tokens'>('creator');
+  const [tokens, setTokens] = useState<Token[]>([]);
+
+  useEffect(() => {
+    const saved = localStorage.getItem('worldland_tokens');
+    if (saved) {
+      try {
+        setTokens(JSON.parse(saved));
+      } catch (e) {
+        console.error("Failed to parse tokens", e);
+      }
+    }
+  }, []);
+
+  const handleTokenCreated = (token: Token) => {
+    const updatedTokens = [token, ...tokens];
+    setTokens(updatedTokens);
+    localStorage.setItem('worldland_tokens', JSON.stringify(updatedTokens));
+  };
 
   const renderContent = () => {
     switch (activeTab) {
-      case 'creator': return <TokenCreator />;
+      case 'creator': return <TokenCreator onTokenCreated={handleTokenCreated} />;
       case 'swap': return <SwapInterface />;
       case 'ai': return <AIDevAssistant />;
       case 'roadmap': return <AndroidRoadmap />;
-      default: return <TokenCreator />;
+      case 'tokens': return <TokenList tokens={tokens} />;
+      default: return <TokenCreator onTokenCreated={handleTokenCreated} />;
     }
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
+    <div className="min-h-screen bg-black text-white">
       {/* Header */}
-      <header className="sticky top-0 z-50 glass border-b border-slate-200">
+      <header className="sticky top-0 z-50 glass border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white font-bold shadow-lg shadow-blue-200">
-              WL
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 bg-yellow-400 rounded-xl flex items-center justify-center text-black font-black shadow-lg shadow-yellow-400/20">
+              W
             </div>
             <div>
-              <h1 className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-700 to-indigo-700">
-                Worldland Studio
+              <h1 className="text-xl font-black tracking-tight text-white">
+                WorldLand Swap <span className="text-yellow-400 uppercase text-xs ml-1 bg-yellow-400/10 px-2 py-0.5 rounded border border-yellow-400/30">Beta</span>
               </h1>
-              <p className="text-[10px] uppercase tracking-widest text-slate-500 font-semibold">Network Developer Portal</p>
+              <p className="text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold">Network Portal</p>
             </div>
           </div>
           
           <div className="flex items-center gap-4">
-            <div className="hidden md:flex items-center gap-2 px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium border border-green-200">
-              <ShieldCheck size={14} />
-              Worldland Mainnet Connected
+            <div className="hidden md:flex items-center gap-2 px-3 py-1 bg-yellow-400/10 text-yellow-400 rounded-full text-[10px] font-bold border border-yellow-400/20 uppercase tracking-wider">
+              <ShieldCheck size={12} />
+              Chain ID: 103
             </div>
-            <button className="flex items-center gap-2 bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-800 transition-colors shadow-md">
+            <button className="flex items-center gap-2 bg-yellow-400 text-black px-4 py-2 rounded-xl text-sm font-bold hover:bg-yellow-300 transition-all active:scale-95 shadow-lg shadow-yellow-400/10">
               <Wallet size={16} />
               Connect Wallet
             </button>
@@ -70,6 +92,12 @@ const App: React.FC = () => {
               label="Token Creator" 
               active={activeTab === 'creator'} 
               onClick={() => setActiveTab('creator')} 
+            />
+            <NavItem 
+              icon={<LayoutList size={20} />} 
+              label="My Tokens" 
+              active={activeTab === 'tokens'} 
+              onClick={() => setActiveTab('tokens')} 
             />
             <NavItem 
               icon={<ArrowLeftRight size={20} />} 
@@ -90,18 +118,14 @@ const App: React.FC = () => {
               onClick={() => setActiveTab('roadmap')} 
             />
             
-            <div className="pt-6 mt-6 border-t border-slate-200">
-              <h3 className="text-xs font-semibold text-slate-400 uppercase px-4 mb-2 tracking-wider">Quick Resources</h3>
-              <a href="#" className="flex items-center justify-between px-4 py-2 text-sm text-slate-600 hover:text-blue-600 transition-colors group">
-                <span className="flex items-center gap-2"><BookOpen size={16} /> Docs</span>
-                <ChevronRight size={14} className="opacity-0 group-hover:opacity-100" />
-              </a>
-              <a href="#" className="flex items-center justify-between px-4 py-2 text-sm text-slate-600 hover:text-blue-600 transition-colors group">
+            <div className="pt-6 mt-6 border-t border-white/10">
+              <h3 className="text-[10px] font-bold text-zinc-600 uppercase px-4 mb-2 tracking-[0.2em]">Resources</h3>
+              <a href="https://scan.worldland.foundation" target="_blank" className="flex items-center justify-between px-4 py-2 text-sm text-zinc-400 hover:text-yellow-400 transition-colors group">
                 <span className="flex items-center gap-2"><Globe size={16} /> Explorer</span>
                 <ChevronRight size={14} className="opacity-0 group-hover:opacity-100" />
               </a>
-              <a href="#" className="flex items-center justify-between px-4 py-2 text-sm text-slate-600 hover:text-blue-600 transition-colors group">
-                <span className="flex items-center gap-2"><Cpu size={16} /> RPC Setup</span>
+              <a href="#" className="flex items-center justify-between px-4 py-2 text-sm text-zinc-400 hover:text-yellow-400 transition-colors group">
+                <span className="flex items-center gap-2"><BookOpen size={16} /> Docs</span>
                 <ChevronRight size={14} className="opacity-0 group-hover:opacity-100" />
               </a>
             </div>
@@ -115,14 +139,9 @@ const App: React.FC = () => {
       </main>
 
       {/* Footer */}
-      <footer className="mt-20 border-t border-slate-200 py-10 bg-white">
+      <footer className="mt-20 border-t border-white/5 py-10">
         <div className="max-w-7xl mx-auto px-4 text-center">
-          <p className="text-slate-500 text-sm">© 2024 Worldland Network Development Studio. All rights reserved.</p>
-          <div className="flex justify-center gap-6 mt-4">
-            <a href="#" className="text-slate-400 hover:text-blue-600 transition-colors">GitHub</a>
-            <a href="#" className="text-slate-400 hover:text-blue-600 transition-colors">Discord</a>
-            <a href="#" className="text-slate-400 hover:text-blue-600 transition-colors">Twitter</a>
-          </div>
+          <p className="text-zinc-600 text-sm">© 2024 WorldLand Swap Beta. Building on Worldland Network.</p>
         </div>
       </footer>
     </div>
@@ -141,12 +160,12 @@ const NavItem: React.FC<NavItemProps> = ({ icon, label, active, onClick }) => (
     onClick={onClick}
     className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${
       active 
-        ? 'bg-blue-600 text-white shadow-lg shadow-blue-100' 
-        : 'text-slate-600 hover:bg-white hover:shadow-sm'
+        ? 'bg-yellow-400 text-black font-black shadow-lg shadow-yellow-400/10' 
+        : 'text-zinc-400 hover:bg-white/5'
     }`}
   >
     {icon}
-    <span className="font-semibold">{label}</span>
+    <span className="text-sm">{label}</span>
   </button>
 );
 

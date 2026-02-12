@@ -9,19 +9,27 @@ export const getTechnicalAdvice = async (query: string) => {
       model: 'gemini-3-pro-preview',
       contents: query,
       config: {
-        systemInstruction: `You are a world-class blockchain architect specializing in the Worldland Network (an EVM-compatible chain) and Android development. 
+        systemInstruction: `You are a world-class blockchain architect specializing in the Worldland Network and Android development. 
+        Important Worldland Technical Data:
+        - Network Name: Worldland
+        - RPC URL: https://rpc.worldland.foundation
+        - Chain ID: 103
+        - Currency Symbol: WLD
+        - Consensus: Liberty Proof of Stake (LPoS)
+        - Explorer: https://scan.worldland.foundation
+
         Provide clear, concise technical guidance on:
-        1. Smart contract development (Solidity, ERC-20).
-        2. Android integration using React Native, Flutter, or Native Java/Kotlin with libraries like Web3j or ethers.js.
-        3. Swap logic and DEX integration.
-        4. Worldland specific parameters (RPC URLs, Chain ID).
-        Use professional tone and markdown for code snippets.`,
+        1. Deploying Solidity ERC-20 tokens specifically to Worldland Chain ID 103.
+        2. Android integration using React Native or Kotlin with ethers.js/Web3j configured for Worldland RPC.
+        3. Implementing swap logic on Worldland-based DEXes.
+        
+        Always confirm that Worldland is EVM-compatible, meaning tools like Hardhat, Remix, and Metamask work perfectly with it.`,
         temperature: 0.7,
       },
     });
     return response.text;
   } catch (error) {
     console.error("Gemini API Error:", error);
-    return "Sorry, I encountered an error while processing your request. Please try again.";
+    return "죄송합니다. 월드랜드 기술 정보를 불러오는 중 오류가 발생했습니다.";
   }
 };

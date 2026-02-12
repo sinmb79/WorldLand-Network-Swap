@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { ArrowDown, Info, Settings2 } from 'lucide-react';
+import { ArrowDown, Info, Settings2, RefreshCw } from 'lucide-react';
 
 const SwapInterface: React.FC = () => {
   const [fromAmount, setFromAmount] = useState('');
@@ -9,89 +9,86 @@ const SwapInterface: React.FC = () => {
   const handleFromChange = (val: string) => {
     setFromAmount(val);
     if (val) {
-      setToAmount((parseFloat(val) * 12.5).toFixed(2)); // Mock exchange rate
+      setToAmount((parseFloat(val) * 12.5).toFixed(2));
     } else {
       setToAmount('');
     }
   };
 
   return (
-    <div className="max-w-lg mx-auto bg-white rounded-3xl p-6 border border-slate-100 shadow-xl">
-      <div className="flex items-center justify-between mb-6">
-        <h2 className="text-xl font-bold">Swap Assets</h2>
-        <div className="flex gap-2 text-slate-400">
-          <Settings2 size={20} className="cursor-pointer hover:text-slate-600" />
+    <div className="max-w-md mx-auto glass rounded-3xl p-6 shadow-2xl">
+      <div className="flex items-center justify-between mb-8">
+        <h2 className="text-xl font-black">Swap</h2>
+        <div className="flex gap-3 text-zinc-500">
+          <RefreshCw size={18} className="cursor-pointer hover:text-yellow-400 transition-colors" />
+          <Settings2 size={18} className="cursor-pointer hover:text-yellow-400 transition-colors" />
         </div>
       </div>
 
-      <div className="space-y-2">
-        <div className="p-4 bg-slate-50 rounded-2xl border border-transparent focus-within:border-blue-500 transition-all">
-          <div className="flex justify-between text-xs font-semibold text-slate-500 mb-2">
-            <span>From</span>
-            <span>Balance: 125.40 WLD</span>
+      <div className="space-y-1">
+        <div className="p-5 bg-zinc-900/50 border border-white/5 rounded-2xl">
+          <div className="flex justify-between text-[10px] font-bold text-zinc-500 mb-3 uppercase tracking-widest">
+            <span>Pay</span>
+            <span>Balance: 125.40</span>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4">
             <input
               type="number"
               placeholder="0.0"
-              className="bg-transparent text-2xl font-bold w-full outline-none"
+              className="bg-transparent text-3xl font-black w-full outline-none text-white placeholder:text-zinc-800"
               value={fromAmount}
               onChange={e => handleFromChange(e.target.value)}
             />
-            <div className="flex items-center gap-2 bg-white border border-slate-200 px-3 py-1 rounded-full shadow-sm">
-              <div className="w-5 h-5 bg-blue-600 rounded-full flex items-center justify-center text-[10px] text-white">W</div>
-              <span className="font-bold">WLD</span>
-            </div>
+            <button className="flex items-center gap-2 bg-zinc-900 border border-white/10 px-4 py-2 rounded-xl text-sm font-bold shadow-lg hover:border-white/20">
+              <div className="w-5 h-5 bg-yellow-400 rounded-full flex items-center justify-center text-[8px] text-black font-black">W</div>
+              WLD
+            </button>
           </div>
         </div>
 
         <div className="flex justify-center -my-3 relative z-10">
-          <button className="bg-white p-2 rounded-xl border border-slate-200 text-blue-600 shadow-md hover:scale-110 transition-transform">
-            <ArrowDown size={20} />
+          <button className="bg-black p-3 rounded-xl border border-white/10 text-yellow-400 shadow-xl hover:scale-110 transition-transform">
+            <ArrowDown size={20} strokeWidth={3} />
           </button>
         </div>
 
-        <div className="p-4 bg-slate-50 rounded-2xl border border-transparent focus-within:border-blue-500 transition-all">
-          <div className="flex justify-between text-xs font-semibold text-slate-500 mb-2">
-            <span>To (Estimated)</span>
-            <span>Balance: 0.00</span>
+        <div className="p-5 bg-zinc-900/50 border border-white/5 rounded-2xl">
+          <div className="flex justify-between text-[10px] font-bold text-zinc-500 mb-3 uppercase tracking-widest">
+            <span>Receive</span>
+            <span>Est.</span>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4">
             <input
               readOnly
               placeholder="0.0"
-              className="bg-transparent text-2xl font-bold w-full outline-none text-slate-400"
+              className="bg-transparent text-3xl font-black w-full outline-none text-zinc-500"
               value={toAmount}
             />
-            <div className="flex items-center gap-2 bg-white border border-slate-200 px-3 py-1 rounded-full shadow-sm cursor-pointer hover:bg-slate-50">
-              <span className="font-bold">Select Token</span>
-            </div>
+            <button className="flex items-center gap-2 bg-zinc-900 border border-white/10 px-4 py-2 rounded-xl text-sm font-bold shadow-lg text-yellow-400">
+              Select Token
+            </button>
           </div>
         </div>
       </div>
 
-      <div className="mt-6 p-4 border border-slate-100 rounded-2xl space-y-2">
-        <div className="flex justify-between text-xs">
-          <span className="text-slate-500">Exchange Rate</span>
-          <span className="font-medium">1 WLD = 12.5 TKN</span>
+      <div className="mt-8 p-4 bg-zinc-950/50 rounded-2xl border border-white/5 space-y-3">
+        <div className="flex justify-between text-xs font-medium">
+          <span className="text-zinc-500">Price Impact</span>
+          <span className="text-green-400">&lt; 0.01%</span>
         </div>
-        <div className="flex justify-between text-xs">
-          <span className="text-slate-500">Slippage Tolerance</span>
-          <span className="font-medium text-blue-600">0.5%</span>
-        </div>
-        <div className="flex justify-between text-xs">
-          <span className="text-slate-500">Network Fee</span>
-          <span className="font-medium text-green-600">&lt; 0.001 WLD</span>
+        <div className="flex justify-between text-xs font-medium">
+          <span className="text-zinc-500">Network Fee</span>
+          <span className="text-zinc-300">~0.0001 WLD</span>
         </div>
       </div>
 
-      <button className="w-full mt-6 bg-slate-900 text-white py-4 rounded-2xl font-bold hover:bg-slate-800 transition-all disabled:opacity-50" disabled={!fromAmount}>
+      <button className="w-full mt-6 bg-yellow-400 text-black py-5 rounded-2xl font-black text-lg hover:bg-yellow-300 transition-all active:scale-[0.98] disabled:opacity-30 disabled:grayscale shadow-lg shadow-yellow-400/10" disabled={!fromAmount}>
         Enter Amount
       </button>
 
-      <div className="mt-4 flex items-center gap-2 text-[10px] text-slate-400 justify-center uppercase tracking-widest font-bold">
+      <div className="mt-6 flex items-center gap-2 text-[9px] text-zinc-600 justify-center uppercase tracking-[0.3em] font-black">
         <Info size={12} />
-        Powered by Worldland Swap Protocol
+        WorldLand DEX Protocol
       </div>
     </div>
   );

@@ -5,6 +5,11 @@ export interface Token {
   symbol: string;
   totalSupply: string;
   decimals: number;
+  imageUrl?: string;
+  description?: string;
+  twitter?: string;
+  website?: string;
+  createdAt: number;
 }
 
 export interface SwapState {
