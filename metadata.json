@@ -1,0 +1,7 @@
+{
+  "name": "Worldland Network Dev Studio",
+  "description": "A comprehensive dashboard for creating tokens, swapping assets, and learning how to build blockchain apps on the Worldland Network for Android.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
